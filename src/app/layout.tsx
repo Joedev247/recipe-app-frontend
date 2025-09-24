@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import Link from "next/link";
 import "./globals.css";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { Header } from "@/components/Header";
@@ -41,18 +42,18 @@ export default function RootLayout({
                 <div>
                   <h4 className="text-md font-semibold mb-4">Quick Links</h4>
                   <ul className="space-y-2 text-gray-300">
-                    <li><a href="/" className="hover:text-white transition-colors">Home</a></li>
-                    <li><a href="/recipes" className="hover:text-white transition-colors">Recipes</a></li>
-                    <li><a href="/auth/register" className="hover:text-white transition-colors">Join Us</a></li>
+                    <li><Link href="/" className="hover:text-white transition-colors">Home</Link></li>
+                    <li><Link href="/recipes" className="hover:text-white transition-colors">Recipes</Link></li>
+                    <li><Link href="/auth/register" className="hover:text-white transition-colors">Join Us</Link></li>
                   </ul>
                 </div>
                 <div>
                   <h4 className="text-md font-semibold mb-4">Categories</h4>
                   <ul className="space-y-2 text-gray-300">
-                    <li><a href="/recipes?cuisine=Italian" className="hover:text-white transition-colors">Italian</a></li>
-                    <li><a href="/recipes?cuisine=Asian" className="hover:text-white transition-colors">Asian</a></li>
-                    <li><a href="/recipes?dietType=Vegetarian" className="hover:text-white transition-colors">Vegetarian</a></li>
-                    <li><a href="/recipes?difficulty=Easy" className="hover:text-white transition-colors">Easy Recipes</a></li>
+                    <li><Link href="/recipes?cuisine=Italian" className="hover:text-white transition-colors">Italian</Link></li>
+                    <li><Link href="/recipes?cuisine=Asian" className="hover:text-white transition-colors">Asian</Link></li>
+                    <li><Link href="/recipes?dietType=Vegetarian" className="hover:text-white transition-colors">Vegetarian</Link></li>
+                    <li><Link href="/recipes?difficulty=Easy" className="hover:text-white transition-colors">Easy Recipes</Link></li>
                   </ul>
                 </div>
               </div>

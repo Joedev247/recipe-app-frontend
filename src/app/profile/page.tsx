@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { authAPI, recipesAPI } from '@/lib/api';
-import { Recipe, User } from '@/types';
+import { Recipe } from '@/types';
 import { RecipeCard } from '@/components/RecipeCard';
 import { LoadingGrid } from '@/components/Loading';
 import { ErrorMessage, EmptyState } from '@/components/ErrorMessage';

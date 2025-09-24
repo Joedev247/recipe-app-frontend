@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -34,19 +34,7 @@ export default function RecipeDetailPage() {
   const [comment, setComment] = useState('');
   const [isSubmittingRating, setIsSubmittingRating] = useState(false);
 
-  useEffect(() => {
-    if (id) {
-      fetchRecipe();
-    }
-  }, [id]);
-
-  useEffect(() => {
-    if (user?.favoriteRecipes && recipe) {
-      setIsFavorite(user.favoriteRecipes.includes(recipe._id));
-    }
-  }, [user, recipe]);
-
-  const fetchRecipe = async () => {
+  const fetchRecipe = useCallback(async () => {
     try {
       setIsLoading(true);
       setError(null);
@@ -60,13 +48,25 @@ export default function RecipeDetailPage() {
         setRating(userRating.rating);
         setComment(userRating.comment || '');
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('Error fetching recipe:', err);
-      setError(err.message || 'Failed to load recipe');
+      setError(err instanceof Error ? err.message : 'Failed to load recipe');
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [id, user?.id]);
+
+  useEffect(() => {
+    if (id) {
+      fetchRecipe();
+    }
+  }, [id, fetchRecipe]);
+
+  useEffect(() => {
+    if (user?.favoriteRecipes && recipe) {
+      setIsFavorite(user.favoriteRecipes.includes(recipe._id));
+    }
+  }, [user, recipe]);
 
   const handleFavoriteToggle = async () => {
     if (!isAuthenticated || !recipe) return;

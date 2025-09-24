@@ -33,9 +33,9 @@ export default function Home() {
           limit: 6 
         });
         setRecentRecipes(recentData.recipes);
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error('Error fetching data:', err);
-        setError(err.message || 'Failed to load recipes');
+        setError(err instanceof Error ? err.message : 'Failed to load recipes');
       } finally {
         setIsLoading(false);
       }

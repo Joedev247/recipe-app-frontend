@@ -5,6 +5,14 @@ import Cookies from 'js-cookie';
 import { User, LoginData, RegisterData } from '@/types';
 import { authAPI } from '@/lib/api';
 
+interface APIError {
+  response?: {
+    data?: {
+      message?: string;
+    };
+  };
+}
+
 interface AuthContextType {
   user: User | null;
   isLoading: boolean;
@@ -44,7 +52,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         try {
           const { user } = await authAPI.getProfile();
           setUser(user);
-        } catch (error) {
+        } catch {
           // Token is invalid, remove it
           Cookies.remove('token');
           setUser(null);
@@ -69,8 +77,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       });
       
       setUser(response.user);
-    } catch (error: any) {
-      throw new Error(error.response?.data?.message || 'Login failed');
+    } catch (error: unknown) {
+      const apiError = error as APIError;
+      const errorMessage = apiError?.response?.data?.message || 'Login failed';
+      throw new Error(errorMessage);
     }
   };
 
@@ -86,8 +96,10 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       });
       
       setUser(response.user);
-    } catch (error: any) {
-      throw new Error(error.response?.data?.message || 'Registration failed');
+    } catch (error: unknown) {
+      const apiError = error as APIError;
+      const errorMessage = apiError?.response?.data?.message || 'Registration failed';
+      throw new Error(errorMessage);
     }
   };
 

@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { Recipe, SearchFilters, CuisineType, DietType, DifficultyType } from '@/types';
+import { Recipe, SearchFilters } from '@/types';
 import { recipesAPI } from '@/lib/api';
 import { useAuth } from '@/contexts/AuthContext';
 import { RecipeCard } from '@/components/RecipeCard';
@@ -52,7 +52,7 @@ const sortOptions = [
   { value: 'title-desc', label: 'Z to A' },
 ];
 
-export default function RecipesPage() {
+function RecipesPageContent() {
   const searchParams = useSearchParams();
   const { user, isAuthenticated } = useAuth();
   
@@ -81,17 +81,7 @@ export default function RecipesPage() {
   const [showFilters, setShowFilters] = useState(false);
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
 
-  useEffect(() => {
-    fetchRecipes();
-  }, [filters]);
-
-  useEffect(() => {
-    if (user?.favoriteRecipes) {
-      setFavorites(new Set(user.favoriteRecipes));
-    }
-  }, [user]);
-
-  const fetchRecipes = async () => {
+  const fetchRecipes = useCallback(async () => {
     try {
       setIsLoading(true);
       setError(null);
@@ -99,13 +89,23 @@ export default function RecipesPage() {
       const data = await recipesAPI.getRecipes(filters);
       setRecipes(data.recipes);
       setPagination(data.pagination);
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('Error fetching recipes:', err);
-      setError(err.message || 'Failed to load recipes');
+      setError(err instanceof Error ? err.message : 'Failed to load recipes');
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [filters]);
+
+  useEffect(() => {
+    fetchRecipes();
+  }, [fetchRecipes]);
+
+  useEffect(() => {
+    if (user?.favoriteRecipes) {
+      setFavorites(new Set(user.favoriteRecipes));
+    }
+  }, [user]);
 
   const handleFilterChange = (key: keyof SearchFilters, value: string | number) => {
     setFilters(prev => ({
@@ -348,5 +348,13 @@ export default function RecipesPage() {
         )}
       </div>
     </div>
+  );
+}
+
+export default function RecipesPage() {
+  return (
+    <Suspense fallback={<LoadingGrid />}>
+      <RecipesPageContent />
+    </Suspense>
   );
 }

@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useForm, useFieldArray } from 'react-hook-form';
+import Image from 'next/image';
 import { recipesAPI } from '@/lib/api';
 import { RecipeFormData } from '@/types';
 import { Button } from '@/components/ui/Button';
@@ -187,12 +188,13 @@ const CreateRecipePage: React.FC = () => {
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">Upload Image</label>
                   <div className="flex items-center justify-center w-full">
-                    <label className="flex flex-col items-center justify-center w-full h-64 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100">
+                    <label className="relative flex flex-col items-center justify-center w-full h-64 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100 overflow-hidden">
                       {imagePreview ? (
-                        <img
+                        <Image
                           src={imagePreview}
                           alt="Recipe preview"
-                          className="w-full h-full object-cover rounded-lg"
+                          fill
+                          className="object-cover rounded-lg"
                         />
                       ) : (
                         <div className="flex flex-col items-center justify-center pt-5 pb-6">
